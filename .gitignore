@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+
+# macOS
+.DS_Store
+
+# VSCode
+.vscode/
+
+# F2PY build files
+build/
+*.o
+*.mod
+
+# Compiled extension modules
+*.so
+*.dylib
+
+# Temporary outputs
+*.log
