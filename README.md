@@ -40,23 +40,11 @@ The train evolves according to basic kinematic equations.
 
 Position update:
 
-$$
-x_{t+\Delta t}
-=
-x_t
-+
-v_t \Delta t
-$$
+$x_{t+\Delta t}=x_t+v_t \Delta t$
 
 Velocity update:
 
-$$
-v_{t+\Delta t}
-=
-v_t
-+
-a_t \Delta t
-$$
+$v_{t+\Delta t}=v_t+a_t \Delta t$
 
 where
 
@@ -71,11 +59,7 @@ where
 
 To determine when the train should begin slowing down before reaching a station, the simulation computes
 
-$$
-d_{\text{brake}}
-=
-\frac{v^2}{2b}
-$$
+$d_{\text{brake}}=\frac{v^2}{2b}=$
 
 where
 
@@ -90,7 +74,9 @@ When the remaining distance to the next station becomes less than the required b
 
 Each station is represented by a position along the track:
 
+```
 python stations = [500, 1200, 2000] 
+```
 
 When a train reaches a station:
 
@@ -107,7 +93,9 @@ Track segments can enforce different speed limits.
 
 Example:
 
+```
 python segment_starts = [0, 600, 1200, 1800]  segment_speeds = [     25,     15,     30,     10 ] 
+```
 
 This allows the simulation to represent:
 
@@ -133,11 +121,7 @@ The flat regions correspond to station dwell times.
 
 The slope of the curve represents train velocity:
 
-$$
-\frac{dx}{dt}
-=
-v(t)
-$$
+$\frac{dx}{dt}=v(t)$
 
 Steeper slopes indicate higher speeds.
 
@@ -168,15 +152,11 @@ markdown ![Acceleration](plots/train_accel_over_time.png)
 
 Positive acceleration corresponds to train propulsion:
 
-$$
-a > 0
-$$
+$a > 0$
 
 Negative acceleration corresponds to braking:
 
-$$
-a < 0
-$$
+$a < 0$
 
 Zero acceleration corresponds to:
 
@@ -193,15 +173,11 @@ markdown ![State](plots/train_operating_state.png)
 
 The train transitions through a finite-state operational process:
 
+```
 text ACCELERATE     ↓ CRUISE     ↓ BRAKE     ↓ DWELL     ↓ ACCELERATE 
+```
 
 This event-driven structure provides a foundation for more sophisticated transportation simulations.
-
----
-
-# Project Structure
-
-text train-f2py/ │ ├── train_core.f90 ├── run.py ├── README.md │ ├── images/ │   ├── train_position.png │   ├── train_speed.png │   ├── train_acceleration.png │   └── train_state.png │ └── .venv/ 
 
 ---
 
@@ -209,58 +185,59 @@ text train-f2py/ │ ├── train_core.f90 ├── run.py ├── README.
 
 ## 1. Clone Repository
 
+```
 bash git clone https://github.com/USERNAME/train-f2py.git  cd train-f2py 
-
+```
 ---
 
 ## 2. Create Virtual Environment
-
+```
 bash python -m venv .venv  source .venv/bin/activate 
-
+```
 ---
 
 ## 3. Install Python Dependencies
-
+```
 bash pip install numpy matplotlib pandas 
-
+```
 ---
 
 ## 4. Install Fortran Compiler
 
 ### macOS
-
+```
 bash brew install gcc 
-
+```
 Verify installation:
-
+```
 bash gfortran --version 
-
+```
 ---
 
 ## 5. Install F2PY Build Tools
 
 Python 3.12+ requires Meson.
-
+```
 bash pip install meson ninja 
-
+```
 ---
 
 # Compile Fortran Module
-
+```
 bash python -m numpy.f2py \     -c train_core.f90 \     -m train_core 
-
+```
 Successful compilation creates a Python extension module.
 
 Example:
-
-text train_core.cpython-312-darwin.so 
-
+```
+train_core.cpython-312-darwin.so 
+```
 ---
 
 # Run Simulation
-
+```
 bash python run.py 
-
+```
 This generates:
 
 - Position plot
@@ -281,9 +258,9 @@ Although Python is excellent for visualization and experimentation, simulation w
 Fortran remains one of the fastest languages for numerical computing.
 
 Using F2PY allows us to:
-
-text Fortran → Simulation Engine  Python → Analysis + Visualization 
-
+```
+Fortran → Simulation Engine  Python → Analysis + Visualization 
+```
 Combining both languages provides the performance of compiled code with the flexibility of Python.
 
 ---
