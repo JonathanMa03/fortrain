@@ -59,7 +59,7 @@ where
 
 To determine when the train should begin slowing down before reaching a station, the simulation computes
 
-$d_{\text{brake}}=\frac{v^2}{2b}=$
+$d_{\text{brake}}=\frac{v^2}{2b}$
 
 where
 
@@ -113,7 +113,7 @@ This allows the simulation to represent:
 
 The train accelerates from rest, stops at each station, and ultimately completes the route.
 
-markdown ![Position](plots/train_position_over_time.png) 
+![Position](plots/train_position_over_time.png) 
 
 ### Interpretation
 
@@ -129,7 +129,7 @@ Steeper slopes indicate higher speeds.
 
 ## Speed vs. Track Speed Limit
 
-markdown ![Speed](plots/train_v_track_speed_limit.png) 
+![Speed](plots/train_v_track_speed_limit.png) 
 
 ### Interpretation
 
@@ -146,7 +146,7 @@ The solid line shows the realized train speed.
 
 ## Acceleration Profile
 
-markdown ![Acceleration](plots/train_accel_over_time.png) 
+![Acceleration](plots/train_accel_over_time.png) 
 
 ### Interpretation
 
@@ -167,14 +167,14 @@ Zero acceleration corresponds to:
 
 ## Operating State
 
-markdown ![State](plots/train_operating_state.png) 
+![State](plots/train_operating_state.png) 
 
 ### Interpretation
 
 The train transitions through a finite-state operational process:
 
 ```
-text ACCELERATE     ↓ CRUISE     ↓ BRAKE     ↓ DWELL     ↓ ACCELERATE 
+ACCELERATE     ↓ CRUISE     ↓ BRAKE     ↓ DWELL     ↓ ACCELERATE 
 ```
 
 This event-driven structure provides a foundation for more sophisticated transportation simulations.
